@@ -347,19 +347,6 @@ python -m pytest -q
 | 房贷计算 | 新增房贷计算模块，支持等额本息、等额本金、还款总额、利息总额和前 24 期还款明细。 |
 | 发布整理 | 更新 README、AI_RECORD、打包脚本和 `.gitignore`，重新打包为 `个人计算工具.exe`。 |
 
-## GitHub 发布前注意事项
-
-- **不要提交构建产物**：`build/`、`dist/`、`*.spec`、`__pycache__/`、`.pytest_cache/` 已加入 `.gitignore`，源码仓库建议只提交源代码、测试、文档和匿名示例数据。
-- **不要提交真实数据**：提交前再次搜索姓名、手机号、身份证、真实工资、真实公司名称、真实银行信息等敏感内容。
-- **Release 附件单独上传**：如果要提供 Windows exe，建议在 GitHub Releases 中上传 `dist/个人计算工具` 压缩包，而不是把 `dist/` 提交进仓库。
-- **补充开源协议**：如果希望别人可以使用或二次开发，建议新增 `LICENSE`，常见选择为 MIT License；如果暂不开放授权，需要在 README 中明确说明。
-- **版本号一致**：发布前建议同步 `salary_sheet_app/__init__.py`、README 标题或 Release Tag，例如 `v1.1.0`。
-- **安全说明**：README 中应明确本工具离线运行、不上传数据、不提供正式税务或金融建议。
-- **发布前测试**：发布前至少执行 `python -m unittest discover -s tests -p "test_*unittest.py"` 和 `python -m pytest -q`。
-- **打包前清理**：重新打包前可删除旧 `build/`、`dist/`，确保 Release 附件不混入历史导出文件。
-- **截图可选**：如果要让 GitHub 页面更直观，可以添加匿名数据的界面截图，但不要截取真实工资或真实个人信息。
-- **README 路径检查**：确认 README 中的启动命令、测试命令、exe 路径与实际项目一致。
-
 ## 后续扩展建议
 
 - 增加不同城市五险一金比例和缴费上下限配置。
